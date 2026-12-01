@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'pages/login_page.dart';
 import 'pages/api_task_page.dart';
 
 void main() {
@@ -19,7 +21,11 @@ class DataTugasApp extends StatelessWidget {
           seedColor: Colors.blue,
         ),
       ),
-      home: const ApiTaskPage(),
+      initialRoute: '/login',
+      routes: {
+        '/login': (context) => const LoginPage(),
+        '/home': (context) => const ApiTaskPage(),
+      },
     );
   }
 }
