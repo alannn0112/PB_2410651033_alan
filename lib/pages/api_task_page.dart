@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../models/task_item.dart';
@@ -29,6 +30,7 @@ class _ApiTaskPageState extends State<ApiTaskPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF2F6FF),
+
       appBar: AppBar(
         title: const Text(
           'Data Tugas',
@@ -36,17 +38,33 @@ class _ApiTaskPageState extends State<ApiTaskPage> {
         ),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
+
         actions: [
+          // Tombol Refresh
           IconButton(
             onPressed: reloadData,
             icon: const Icon(Icons.refresh),
             tooltip: 'Muat Ulang',
           ),
+
+          // Tombol Logout
+          IconButton(
+            onPressed: () {
+              Navigator.pushReplacementNamed(
+                context,
+                '/login',
+              );
+            },
+            icon: const Icon(Icons.logout),
+            tooltip: 'Logout',
+          ),
         ],
       ),
+
       body: FutureBuilder<List<TaskItem>>(
         future: futureTasks,
         builder: (context, snapshot) {
+
           // LOADING STATE
           if (snapshot.connectionState ==
               ConnectionState.waiting) {
@@ -136,16 +154,19 @@ class _ApiTaskPageState extends State<ApiTaskPage> {
                           : Colors.orange,
                     ),
                   ),
+
                   title: Text(
                     task.title,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(task.description),
                   ),
+
                   trailing: Text(
                     '#${task.id}',
                     style: const TextStyle(
